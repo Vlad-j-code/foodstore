@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        .collapsible {
+            background-color: #ffffff;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border-width: 1px;
+            border-color: lightgrey;
+            border-radius: 5px;
+            text-align: left;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .collapsible:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .content {
+            padding: 0 18px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+<div class="col-12 col-sm-3">
+    <div class="card bg-light mb-3">
+        <div class="card-header bg-primary text-white text-uppercase"><i class="fa fa-list"></i> Categories</div>
+        <button class="collapsible">Fruits & Vegetables</button>
+        <div class="content">
+            <ul class="list-group category_block">
+                <li class="list-group-item"><a href="/fruits-vegetables/fruits">Fruits</a></li>
+                <li class="list-group-item"><a href="/fruits-vegetables/vegetables">Vegetables</a></li>
+            </ul>
+        </div>
+        <button class="collapsible">Meat & Seafood</button>
+        <div class="content">
+            <ul class="list-group category_block">
+                <li class="list-group-item"><a href="/meat-seafood/chicken">Chicken</a></li>
+                <li class="list-group-item"><a href="/meat-seafood/pork">Pork</a></li>
+                <li class="list-group-item"><a href="/meat-seafood/beef">Beef</a></li>
+                <li class="list-group-item"><a href="/meat-seafood/fish">Fish</a></li>
+            </ul>
+        </div>
+        <button class="collapsible">Breakfast & Cereal</button>
+        <div class="content">
+            <ul class="list-group category_block">
+                <li class="list-group-item"><a href="/breakfast-cereal/cereal">Cereal</a></li>
+                <li class="list-group-item"><a href="/breakfast-cereal/pancakes">Pancakes</a></li>
+            </ul>
+        </div>
+        <button class="collapsible">Dairy & Eggs</button>
+        <div class="content">
+            <ul class="list-group category_block">
+                <li class="list-group-item"><a href="/dairy-eggs/eggs">Eggs</a></li>
+                <li class="list-group-item"><a href="/dairy-eggs/cheese">Cheese</a></li>
+                <li class="list-group-item"><a href="/dairy-eggs/milk">Milk</a></li>
+            </ul>
+        </div>
+        <button class="collapsible">Candy</button>
+        <div class="content">
+            <ul class="list-group category_block">
+                <li class="list-group-item"><a href="/candy/chocolate">Chocolate</a></li>
+                <li class="list-group-item"><a href="/candy/mints">Mints</a></li>
+            </ul>
+        </div>
+
+        <script>
+            var coll = document.getElementsByClassName("collapsible");
+            var i;
+
+            for (i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.maxHeight){
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+        </script>
+    </div>
+</div>
+</body>
+</html>
