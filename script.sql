@@ -118,3 +118,28 @@ VALUES (35, 'Mints Life Savers', 'Mints', 'pack', 2.38, 78, 284.50, 'https://i5.
 INSERT INTO products
 VALUES (36, 'Junior Mints', 'Mints', 'pack', 1.24, 99, 447.50, 'https://i5.walmartimages.com/asr/9170f259-18fc-4b5e-a345-42460d107fef.9d8adad0c86fdb2dbb8c85763672c69c.jpeg');
 
+
+CREATE TABLE `user` (
+                        `id` int unsigned NOT NULL AUTO_INCREMENT,
+                        `email` varchar(50) NOT NULL,
+                        `password` char(128) NOT NULL,
+                        `role` enum('USER','ADMIN') NOT NULL,
+                        `active` int NOT NULL DEFAULT (1),
+                        `name` varchar(50) NOT NULL,
+                        `birth_date` date NOT NULL,
+                        `height` int NOT NULL,
+                        `weight` int NOT NULL,
+                        `gender` char(1) NOT NULL,
+                        PRIMARY KEY (`id`),
+                        UNIQUE KEY `email` (`email`),
+                        CONSTRAINT `valid_user_email` CHECK (regexp_like(`email`,_utf8mb4'^[[:alnum:]]+@[[:alnum:]]+\\.[[:alpha:]]{2,6}$'))
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+CREATE TABLE `persistent_logins` (
+                                     `username` varchar(64) NOT NULL,
+                                     `series` varchar(64) NOT NULL,
+                                     `token` varchar(64) NOT NULL,
+                                     `last_used` timestamp NOT NULL,
+                                     PRIMARY KEY (`series`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
