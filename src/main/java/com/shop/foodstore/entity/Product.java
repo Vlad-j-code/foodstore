@@ -3,9 +3,12 @@ package com.shop.foodstore.entity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.Hibernate;
 
 import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
+import java.math.BigDecimal;
+import java.util.Objects;
 
 @Entity
 @Table(name = "products")
@@ -32,7 +35,7 @@ public class Product {
 
     @NotNull(message="Can't be empty")
     @Column(name = "price")
-    private double price;
+    private BigDecimal price;
 
     @NotNull(message="Can't be empty")
     @Column(name = "weight")
@@ -46,4 +49,16 @@ public class Product {
     @Column(name = "image")
     private String image;
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || Hibernate.getClass(this) != Hibernate.getClass(o)) return false;
+        Product product = (Product) o;
+        return id != null && Objects.equals(id, product.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return getClass().hashCode();
+    }
 }
