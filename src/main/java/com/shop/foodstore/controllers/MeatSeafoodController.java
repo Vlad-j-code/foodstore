@@ -2,6 +2,7 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,13 +15,12 @@ import static com.shop.foodstore.controllers.MainController.PAGE_SIZE;
 @Controller
 public class MeatSeafoodController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
+    @Autowired
     public MeatSeafoodController(ProductService productService) {
         this.productService = productService;
     }
-
-    MainController mainController = new MainController(null);
 
     @GetMapping("/meat-seafood")
     public String meatSeafoodPage(Model model) {
@@ -33,7 +33,7 @@ public class MeatSeafoodController {
                               @RequestParam("sortDir") String sortDir,
                               Model model) {
         Page<Product> page = productService.findPaginatedBy4Types("Chicken", "Pork", "Beef", "Fish", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "meatSeafood";
     }
 
@@ -48,7 +48,7 @@ public class MeatSeafoodController {
                          @RequestParam("sortDir") String sortDir,
                          Model model) {
         Page<Product> page = productService.findPaginatedByType("Chicken", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "chicken";
     }
 
@@ -63,7 +63,7 @@ public class MeatSeafoodController {
                           @RequestParam("sortDir") String sortDir,
                           Model model) {
         Page<Product> page = productService.findPaginatedByType("Pork", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "pork";
     }
 
@@ -78,7 +78,7 @@ public class MeatSeafoodController {
                        @RequestParam("sortDir") String sortDir,
                        Model model) {
         Page<Product> page = productService.findPaginatedByType("Beef", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "beef";
     }
 
@@ -93,7 +93,7 @@ public class MeatSeafoodController {
                        @RequestParam("sortDir") String sortDir,
                        Model model) {
         Page<Product> page = productService.findPaginatedByType("Fish", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "fish";
     }
 }

@@ -2,6 +2,8 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
+import com.shop.foodstore.service.ShoppingCartService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,13 +16,15 @@ import static com.shop.foodstore.controllers.MainController.PAGE_SIZE;
 @Controller
 public class FruitsVegetablesController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
-    public FruitsVegetablesController(ProductService productService) {
+    public final ShoppingCartService shoppingCartService;
+
+    @Autowired
+    public FruitsVegetablesController(ProductService productService, ShoppingCartService shoppingCartService) {
         this.productService = productService;
+        this.shoppingCartService = shoppingCartService;
     }
-
-    MainController mainController = new MainController(null);
 
     @GetMapping("/fruits-vegetables")
     public String fruitsVegetablesPage(Model model) {
@@ -33,7 +37,8 @@ public class FruitsVegetablesController {
                                    @RequestParam("sortDir") String sortDir,
                                    Model model) {
         Page<Product> page = productService.findPaginatedBy2Types("Vegetables", "Fruits", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
+        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "fruitsVegetables";
     }
 
@@ -48,7 +53,8 @@ public class FruitsVegetablesController {
                          @RequestParam("sortDir") String sortDir,
                          Model model) {
         Page<Product> page = productService.findPaginatedByType("Fruits", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
+        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "fruits";
     }
 
@@ -63,7 +69,8 @@ public class FruitsVegetablesController {
                              @RequestParam("sortDir") String sortDir,
                              Model model) {
         Page<Product> page = productService.findPaginatedByType("Vegetables", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
+        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "vegetables";
     }
 }

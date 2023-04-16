@@ -2,6 +2,7 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,13 +15,12 @@ import static com.shop.foodstore.controllers.MainController.PAGE_SIZE;
 @Controller
 public class BreakfastCerealController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
+    @Autowired
     public BreakfastCerealController(ProductService productService) {
         this.productService = productService;
     }
-
-    MainController mainController = new MainController(null);
 
     @GetMapping("/breakfast-cereal")
     public String breakfastCerealPage(Model model) {
@@ -33,7 +33,7 @@ public class BreakfastCerealController {
                                   @RequestParam("sortDir") String sortDir,
                                   Model model) {
         Page<Product> page = productService.findPaginatedBy2Types("Cereal", "Pancakes", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "breakfastCereal";
     }
 
@@ -48,7 +48,7 @@ public class BreakfastCerealController {
                                   @RequestParam("sortDir") String sortDir,
                                   Model model) {
         Page<Product> page = productService.findPaginatedByType("Cereal", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "cereal";
     }
 
@@ -63,7 +63,7 @@ public class BreakfastCerealController {
                          @RequestParam("sortDir") String sortDir,
                          Model model) {
         Page<Product> page = productService.findPaginatedByType("Pancakes", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "pancakes";
     }
 }

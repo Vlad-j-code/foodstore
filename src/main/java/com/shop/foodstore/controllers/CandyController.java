@@ -2,6 +2,7 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,13 +15,12 @@ import static com.shop.foodstore.controllers.MainController.PAGE_SIZE;
 @Controller
 public class CandyController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
+    @Autowired
     public CandyController(ProductService productService) {
         this.productService = productService;
     }
-
-    MainController mainController = new MainController(null);
 
     @GetMapping("/candy")
     public String candyPage(Model model) {
@@ -33,7 +33,7 @@ public class CandyController {
                         @RequestParam("sortDir") String sortDir,
                         Model model) {
         Page<Product> page = productService.findPaginatedBy2Types("Chocolate", "Mints", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "candy";
     }
 
@@ -48,7 +48,7 @@ public class CandyController {
                         @RequestParam("sortDir") String sortDir,
                         Model model) {
         Page<Product> page = productService.findPaginatedByType("Chocolate", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "chocolate";
     }
 
@@ -63,7 +63,7 @@ public class CandyController {
                             @RequestParam("sortDir") String sortDir,
                             Model model) {
         Page<Product> page = productService.findPaginatedByType("Mints", pageNo, PAGE_SIZE, sortField, sortDir);
-        mainController.models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "mints";
     }
 }

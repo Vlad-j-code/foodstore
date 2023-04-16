@@ -2,18 +2,20 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
+import com.shop.foodstore.service.ShoppingCartService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
+
 
 @Controller
 public class MainController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
+    @Autowired
     public MainController(ProductService productService) {
         this.productService = productService;
     }
@@ -36,18 +38,9 @@ public class MainController {
                                    @RequestParam("sortDir") String sortDir,
                                    Model model) {
         Page<Product> page = productService.findAll(pageNo, PAGE_SIZE, sortField, sortDir);
-        models(pageNo, sortField, sortDir, model, page);
+        Models.models(pageNo, sortField, sortDir, model, page);
         return "allProducts";
     }
 
-    void models(@PathVariable("pageNo") int pageNo, @RequestParam("sortField") String sortField, @RequestParam("sortDir") String sortDir, Model model, Page<Product> page) {
-        model.addAttribute("products", page.getContent());
-        model.addAttribute("product", new Product());
-        model.addAttribute("currentPage", pageNo);
-        model.addAttribute("totalPages", page.getTotalPages());
-        model.addAttribute("totalItems", page.getTotalElements());
-        model.addAttribute("sortField", sortField);
-        model.addAttribute("sortDir", sortDir);
-        model.addAttribute("reverseSortDir", sortDir.equals("asc") ? "desc" : "asc");
-    }
+
 }
