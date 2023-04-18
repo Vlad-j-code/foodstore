@@ -18,12 +18,9 @@ public class FruitsVegetablesController {
 
     private final ProductService productService;
 
-    public final ShoppingCartService shoppingCartService;
-
     @Autowired
-    public FruitsVegetablesController(ProductService productService, ShoppingCartService shoppingCartService) {
+    public FruitsVegetablesController(ProductService productService) {
         this.productService = productService;
-        this.shoppingCartService = shoppingCartService;
     }
 
     @GetMapping("/fruits-vegetables")
@@ -38,7 +35,6 @@ public class FruitsVegetablesController {
                                    Model model) {
         Page<Product> page = productService.findPaginatedBy2Types("Vegetables", "Fruits", pageNo, PAGE_SIZE, sortField, sortDir);
         Models.models(pageNo, sortField, sortDir, model, page);
-        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "fruitsVegetables";
     }
 
@@ -54,7 +50,6 @@ public class FruitsVegetablesController {
                          Model model) {
         Page<Product> page = productService.findPaginatedByType("Fruits", pageNo, PAGE_SIZE, sortField, sortDir);
         Models.models(pageNo, sortField, sortDir, model, page);
-        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "fruits";
     }
 
@@ -70,7 +65,6 @@ public class FruitsVegetablesController {
                              Model model) {
         Page<Product> page = productService.findPaginatedByType("Vegetables", pageNo, PAGE_SIZE, sortField, sortDir);
         Models.models(pageNo, sortField, sortDir, model, page);
-        model.addAttribute("cart", shoppingCartService.getProductsInCart());
         return "vegetables";
     }
 }
