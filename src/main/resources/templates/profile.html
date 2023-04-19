@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile</title>
+    <style>
+        body {
+            background-image: url('https://media-cldnry.s-nbcnews.com/image/upload/rockcms/2022-03/plant-based-food-mc-220323-02-273c7b.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .main {
+            margin: 10px auto auto;
+            font-size: 28px;
+            padding: 0 10px;
+            width: 50%;
+        }
+
+        h3 {
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 18px;
+            box-shadow: 1px 1px 8px 0 grey;
+            height: auto;
+            margin-bottom: 20px;
+            padding: 20px 0 20px 50px;
+        }
+
+        .card table {
+            border: none;
+            font-size: 16px;
+            height: 270px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+<header th:insert="~{header}">
+</header>
+<div class="main">
+    <section class="auto bg-white rounded">
+        <div class="container">
+            <h3 class="text-primary text-center">IDENTITY</h3>
+        </div>
+    </section>
+    <div class="card">
+        <div class="card-body">
+            <div class="d-flex flex-row-reverse">
+                <a th:href="@{/profile/edit}" class="btn btn-primary btn-block">
+                    <i class="bi bi-pen">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                             class="bi bi-pen"
+                             viewBox="0 0 16 16">
+                            <path d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001zm-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708l-1.585-1.585z"/>
+                        </svg>
+                    </i>
+                </a>
+            </div>
+            <table>
+                <tbody>
+                <tr>
+                    <td>Name</td>
+                    <td>:</td>
+                    <td th:text="${user.name}"></td>
+                </tr>
+                <tr th:switch="${user.gender}">
+                    <td>Gender</td>
+                    <td>:</td>
+                    <td th:case="'M'">Male</td>
+                    <td th:case="*">Female</td>
+                </tr>
+                <tr>
+                    <td>Birth date</td>
+                    <td>:</td>
+                    <td th:text="${user.birthDate}"></td>
+                </tr>
+                <tr>
+                    <td>Height</td>
+                    <td>:</td>
+                    <td th:text="${user.height} + ' cm'"></td>
+                </tr>
+                <tr>
+                    <td>Weight</td>
+                    <td>:</td>
+                    <td th:text="${user.weight} + ' kg'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

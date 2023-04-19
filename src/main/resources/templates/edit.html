@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit</title>
+    <style>
+        body {
+            background-image: url('https://media-cldnry.s-nbcnews.com/image/upload/rockcms/2022-03/plant-based-food-mc-220323-02-273c7b.jpg');
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+        }
+
+        .main {
+            margin: 10px auto auto;
+            font-size: 28px;
+            padding: 0 10px;
+            width: 50%;
+        }
+
+        h3 {
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 18px;
+            box-shadow: 1px 1px 8px 0 grey;
+            height: auto;
+            margin-bottom: 20px;
+            padding: 20px 0 20px 50px;
+        }
+
+        .card table {
+            border: none;
+            font-size: 16px;
+            height: 270px;
+            width: 80%;
+        }
+    </style>
+</head>
+<body>
+<header th:insert="~{header}">
+</header>
+<div class="main">
+    <section class="auto bg-white rounded">
+        <div class="container">
+            <h3 class="text-primary text-center">EDIT</h3>
+        </div>
+    </section>
+    <div class="card">
+        <div class="card-body">
+            <form
+                    method="post"
+                    th:action="@{/profile/edit}"
+            >
+                <div class="form-group mb-3">
+                    <label class="form-label">Name</label>
+                    <input
+                            class="form-control"
+                            id="name"
+                            name="name"
+                            type="text"
+                            th:value="${user.name}"
+                            required
+                    />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Birth date</label>
+                    <input
+                            class="form-control"
+                            id="birthDate"
+                            name="birthDate"
+                            type="date"
+                            th:value="${user.birthDate}"
+                            required
+                    />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Gender</label>
+                    <br>
+                    <select id="gender" name="gender" required>
+                        <option value="">Please select one…</option>
+                        <option th:value="'M'">Male</option>
+                        <option th:value="'F'">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Height (Whole number in cm)</label>
+                    <input
+                            class="form-control"
+                            id="height"
+                            name="height"
+                            type="text"
+                            th:value="${user.height}"
+                            min="1"
+                            pattern="^[1-9]\d*$"
+                            required
+                    />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="form-label">Weight (Whole number in kg)</label>
+                    <input
+                            class="form-control"
+                            id="weight"
+                            name="weight"
+                            type="text"
+                            th:value="${user.weight}"
+                            min="1"
+                            pattern="^[1-9]\d*$"
+                            required
+                    />
+                </div>
+
+                <div class="form-group">
+                    <button class="btn btn-primary" type="submit">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
