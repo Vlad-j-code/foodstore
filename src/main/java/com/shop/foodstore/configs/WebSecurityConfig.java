@@ -46,9 +46,9 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
         http.csrf().ignoringRequestMatchers("/static/css/**").disable().authorizeHttpRequests((authorize) ->
-                        authorize.requestMatchers("/home", "/login", "/logout", "/register/**",
+                        authorize.requestMatchers("/home", "/login", "/logout", "/register/**", "/all-products/**",
                                         "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**").permitAll()
-                                .requestMatchers("/all-products/**", "/profile/**", "/shoppingCart/**").hasAuthority("USER")
+                                .requestMatchers("/profile/**", "/shoppingCart/**").hasAuthority("USER")
                                 .requestMatchers("/**").hasAuthority("ADMIN"))
 
                 // Config for Login Form
