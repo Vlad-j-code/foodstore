@@ -34,6 +34,6 @@ public class UserServiceImpl implements UserService {
     @Transactional
     @Override
     public void updateUser(User user, String email) {
-        userRepository.updateUser(user.getName(), user.getGender(), user.getBirthDate(), user.getHeight(), user.getWeight(), email);
+        userRepository.updateUser(user.getName(), user.getGender(), user.getPhysicalActivity(), user.getBirthDate(), user.getHeight(), user.getWeight(), email);
     }
 }
