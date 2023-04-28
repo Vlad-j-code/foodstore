@@ -130,6 +130,7 @@ CREATE TABLE `user` (
                         `height` int NOT NULL,
                         `weight` int NOT NULL,
                         `gender` char(1) NOT NULL,
+                        `physical_activity` decimal(5,3) NOT NULL,
                         PRIMARY KEY (`id`),
                         UNIQUE KEY `email` (`email`),
                         CONSTRAINT `valid_user_email` CHECK (regexp_like(`email`,_utf8mb4'^[[:alnum:]]+@[[:alnum:]]+\\.[[:alpha:]]{2,6}$'))
