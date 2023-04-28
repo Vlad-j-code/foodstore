@@ -36,6 +36,7 @@
         }
 
         .Action {
+            margin-left: 90%;
             font-size: 14px;
             font-family: 'Open Sans';
             font-weight: 600;
@@ -116,8 +117,15 @@
         }
 
         hr {
-            width: 66%;
+            width: 100%;
             margin-right: 5%;
+        }
+
+        .checkout-calories {
+            margin-right: auto;
+            margin-left: 5%;
+            margin-bottom: 1%;
+            width: 28%;
         }
 
         .checkout {
@@ -178,9 +186,9 @@
     <div class="cart-container">
         <div class="Header">
             <h3 class="Heading">Shopping Cart</h3>
-            <h5 class="Action"><a th:href="@{'/shoppingCart/removeAll'}" style="color: #E44C4C">
-                Remove all</a></h5>
         </div>
+        <a class="Action" th:href="@{'/shoppingCart/removeAll'}" style="color: #E44C4C;">
+            Remove all</a>
         <div class="Cart-Items" th:each="product : ${products}">
             <div class="image-box">
                 <img th:src="@{${product.getKey().image}}" style="height: 120px"/>
@@ -191,30 +199,44 @@
                 <h3 class="subtitle" th:text="'1 ' + ${product.getKey().quantity}"></h3>
             </div>
             <div class="counter">
-                    <a th:href="@{'/shoppingCart/addProduct/{productId}'(productId=${product.getKey().id})}">
-                        <button type="button" class="btn btn-primary btn-block" th:text="'+'"></button>
-                    </a>
+                <a th:href="@{'/shoppingCart/addProduct/{productId}'(productId=${product.getKey().id})}">
+                    <button type="button" class="btn btn-primary btn-block" th:text="'+'"></button>
+                </a>
                 <div class="count">[[${product.getValue()}]]</div>
-                    <a th:href="@{'/shoppingCart/removeProduct/{productId}'(productId=${product.getKey().id})}">
-                        <button type="button" class="btn btn-primary btn-block" th:text="'-'"></button>
-                    </a>
+                <a th:href="@{'/shoppingCart/removeProduct/{productId}'(productId=${product.getKey().id})}">
+                    <button type="button" class="btn btn-primary btn-block" th:text="'-'"></button>
+                </a>
             </div>
             <div class="prices">
                 <div class="amount">$[[${product.getKey().price}]]</div>
-                <div class="remove"><a th:href="@{'/shoppingCart/removeLine/{productId}'(productId=${product.getKey().id})}" style="color: #E44C4C">
+                <div class="remove"><a
+                        th:href="@{'/shoppingCart/removeLine/{productId}'(productId=${product.getKey().id})}"
+                        style="color: #E44C4C">
                     Remove</a></div>
             </div>
         </div>
-        <div class="checkout">
-            <hr style="width: 100%">
-            <div class="total">
-                <div>
-                    <div class="Subtotal">Sub-Total</div>
-                    <div class="items" th:text="${size} + ' items'"></div>
+        <hr>
+        <div class="d-flex justify-content-between">
+            <div class="checkout-calories">
+                <div class="total">
+                    <div class="Subtotal">Calories in cart:</div>
+                    <div class="Subtotal text-info">[[${totalCalories}]] cal</div>
                 </div>
-                <div class="total-amount">$[[${total}]]</div>
+                <div class="total">
+                    <div class="Subtotal">Food will last for:</div>
+                    <div class="Subtotal text-info">[[${days}]] days</div>
+                </div>
             </div>
-            <button class="button">Checkout</button>
+            <div class="checkout">
+                <div class="total">
+                    <div>
+                        <div class="Subtotal">Sub-Total</div>
+                        <div class="items" th:text="${size} + ' items'"></div>
+                    </div>
+                    <div class="total-amount">$[[${total}]]</div>
+                </div>
+                <button class="button">Checkout</button>
+            </div>
         </div>
     </div>
 </div>
