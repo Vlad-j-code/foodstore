@@ -1,6 +1,7 @@
 package com.shop.foodstore.service.impl;
 
 import com.shop.foodstore.entity.Product;
+import com.shop.foodstore.entity.User;
 import com.shop.foodstore.service.ShoppingCartService;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -9,6 +10,9 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.math.BigDecimal;
+import java.sql.Date;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
@@ -58,5 +62,37 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
                 .map(entry -> entry.getKey().getPrice().multiply(BigDecimal.valueOf(entry.getValue())))
                 .reduce(BigDecimal::add)
                 .orElse(BigDecimal.ZERO);
+    }
+
+    @Override
+    public long calculateCalories(User user) {
+        if (user.getGender() == 'M') {
+            long caloriesForMale = calorieCalculationAccordingMifflinSanGeorFormula(user.getWeight(), user.getHeight(), user.getBirthDate()) + 5;
+            return Math.round(caloriesForMale * user.getPhysicalActivity());
+        } else {
+            long caloriesForFemale = calorieCalculationAccordingMifflinSanGeorFormula(user.getWeight(), user.getHeight(), user.getBirthDate()) - 161;
+            return Math.round(caloriesForFemale * user.getPhysicalActivity());
+        }
+    }
+
+    @Override
+    public double calculateHowManyDaysFoodWillLast(User user) {
+        return Math.round((getProductsCalories() / calculateCalories(user)) * 10.0) / 10.0;
+    }
+
+    @Override
+    public long getTotalCalories() {
+        return Math.round(getProductsCalories());
+    }
+
+    private long calorieCalculationAccordingMifflinSanGeorFormula(int weight, int height, Date birthDate) {
+        LocalDate now = LocalDate.now();
+        Period p = Period.between(birthDate.toLocalDate(), now);
+        double result = (10 * weight) + (6.25 * height) - (5 * (p.getYears()));
+        return Math.round(result);
+    }
+
+    private double getProductsCalories() {
+        return products.entrySet().stream().mapToDouble(e -> (e.getKey().getCalories() * e.getKey().getWeight() / 100) * e.getValue()).sum();
     }
 }
