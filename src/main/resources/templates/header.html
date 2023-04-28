@@ -18,21 +18,29 @@
                 aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <form th:action="@{/search}" class="d-flex" role="search" style="margin: auto;" method="post">
-            <input class="form-control me-2" name="keyword" type="search" placeholder="Search" aria-label="Search">
-            <button class="btn btn-outline-success" type="submit">Search</button>
-        </form>
+        <div class="position-absolute top-50 start-50 translate-middle">
+            <form th:action="@{/search}" class="d-flex" role="search" method="post">
+                <input class="form-control me-2" name="keyword" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+        <div class="calories" style="position: absolute; top: 25px; right: 375px; width: 300px; height: 200px" sec:authorize="isAuthenticated()">
+            <span class="text-light">Your recommended calories per day: <span class="text-info"
+                                                                              th:text="${globalUserCalories}"></span></span>
+        </div>
         <ul class="navbar-nav mb-2 mb-lg-0">
-            <li class="nav-item dropdown" sec:authorize="isAnonymous()">
+            <li class="nav-item" sec:authorize="isAnonymous()">
                 <a class="btn btn-primary" th:href="@{/login}">Login</a>
             </li>
             <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
                 <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
                    aria-expanded="false">
                     <i class='bi bi-person-circle' style="color: blue">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                             class="bi bi-person-circle" viewBox="0 0 16 16">
                             <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>
-                            <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
+                            <path fill-rule="evenodd"
+                                  d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z"/>
                         </svg>
                     </i><span sec:authentication="name"></span>
                 </a>
@@ -48,10 +56,12 @@
             <li class="nav-item">
                 <a class="nav-link" th:href="@{/shoppingCart}">
                     <i class='bi bi-cart-fill' style='color:green'>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" class="bi bi-cart-fill" viewBox="0 0 16 16">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
+                             class="bi bi-cart-fill" viewBox="0 0 16 16">
                             <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
                         </svg>
-                    </i><span class="badge top-10 translate-middle rounded-pill bg-info" th:text="${globalCartSize}"></span></a>
+                    </i><span class="badge top-10 translate-middle rounded-pill bg-info"
+                              th:text="${globalCartSize}"></span></a>
             </li>
         </ul>
     </div>
