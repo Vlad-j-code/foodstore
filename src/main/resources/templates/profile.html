@@ -78,6 +78,15 @@
                     <td th:case="'M'">Male</td>
                     <td th:case="*">Female</td>
                 </tr>
+                <tr th:switch="${#numbers.formatDecimal(user.physicalActivity,1,3)}">
+                    <td>Physical Activity</td>
+                    <td>:</td>
+                    <td th:case="'1,200'">Sedentary lifestyle without training - BMR 1,2</td>
+                    <td th:case="'1,375'">Training 1-3 times a week - BMR 1,375</td>
+                    <td th:case="'1,550'">Training 3-5 days a week - BMR 1,55</td>
+                    <td th:case="'1,725'">Intense training 6-7 times a week - BMR 1,725</td>
+                    <td th:case="'1,900'">An athlete who exercises more than once a day - BMR 1,9</td>
+                </tr>
                 <tr>
                     <td>Birth date</td>
                     <td>:</td>
