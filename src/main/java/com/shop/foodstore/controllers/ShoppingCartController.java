@@ -1,9 +1,13 @@
 package com.shop.foodstore.controllers;
 
+import com.shop.foodstore.entity.User;
 import com.shop.foodstore.service.ProductService;
 import com.shop.foodstore.service.ShoppingCartService;
+import com.shop.foodstore.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,10 +21,13 @@ public class ShoppingCartController {
 
     private final ProductService productService;
 
+    private final UserService userService;
+
     @Autowired
-    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService) {
+    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService, UserService userService) {
         this.shoppingCartService = shoppingCartService;
         this.productService = productService;
+        this.userService = userService;
     }
 
     @GetMapping("/shoppingCart")
@@ -28,6 +35,13 @@ public class ShoppingCartController {
         model.addAttribute("size", shoppingCartService.getProductsInCart().size());
         model.addAttribute("products", shoppingCartService.getProductsInCart().entrySet());
         model.addAttribute("total", shoppingCartService.getTotal().toString());
+        model.addAttribute("totalCalories", shoppingCartService.getTotalCalories());
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (principal instanceof UserDetails) {
+            String email = ((UserDetails) principal).getUsername();
+            User user = userService.findUserByEmail(email);
+            model.addAttribute("days", shoppingCartService.calculateHowManyDaysFoodWillLast(user));
+        }
         return "cart";
     }
 
