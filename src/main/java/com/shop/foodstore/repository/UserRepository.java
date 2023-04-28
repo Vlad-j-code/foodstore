@@ -15,6 +15,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     User findByEmail(String email);
 
     @Modifying
-    @Query(value = "UPDATE user SET name = ?, gender = ?, birth_date = ?, height = ?, weight = ? WHERE email = ?", nativeQuery = true)
-    void updateUser(String name, Character gender, Date birthDate, double height, double weight, String email);
+    @Query(value = "UPDATE user SET name = ?, gender = ?, physical_activity = ?, birth_date = ?, height = ?, weight = ? WHERE email = ?", nativeQuery = true)
+    void updateUser(String name, Character gender, double PhysicalActivity, Date birthDate, double height, double weight, String email);
 }
