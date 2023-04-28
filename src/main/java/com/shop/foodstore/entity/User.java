@@ -56,6 +56,10 @@ public class User {
     @Column(name = "gender")
     private Character gender;
 
+    @NotNull(message="Can't be empty")
+    @Column(name = "physical_activity")
+    private double physicalActivity;
+
     public enum Role {
         USER, ADMIN
     }
