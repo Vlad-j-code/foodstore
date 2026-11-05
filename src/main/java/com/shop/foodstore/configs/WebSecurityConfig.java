@@ -10,13 +10,14 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import javax.sql.DataSource;
 
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfig {
+
+    private static final String LOGIN_URL = "/login";
 
     private DataSource dataSource;
 
@@ -34,7 +35,7 @@ public class WebSecurityConfig {
 
 
     @Autowired
-    public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
+    public void configureGlobal(AuthenticationManagerBuilder auth) {
 
         // Setting Service to find User in the database.
         auth.jdbcAuthentication()
@@ -44,24 +45,29 @@ public class WebSecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain configure(HttpSecurity http) throws Exception {
-        http.csrf().ignoringRequestMatchers("/static/css/**").disable().authorizeHttpRequests((authorize) ->
-                        authorize.requestMatchers("/home", "/login", "/logout", "/register/**", "/all-products/**",
-                                        "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**").permitAll()
-                                .requestMatchers("/profile/**", "/shoppingCart/**").hasAuthority("USER")
-                                .requestMatchers("/**").hasAuthority("ADMIN"))
-
-                // Config for Login Form
-                .formLogin().loginPage("/login").failureUrl("/login?error=true")
+    public SecurityFilterChain configure(HttpSecurity http) {
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(authorize -> authorize
+                .requestMatchers("/home", LOGIN_URL, "/logout", "/register/**", "/all-products/**",
+                    "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**").permitAll()
+                .requestMatchers("/profile/**", "/shoppingCart/**").hasAuthority("USER")
+                .requestMatchers("/**").hasAuthority("ADMIN"))
+            // Config for Login Form
+            .formLogin(form -> form
+                .loginPage(LOGIN_URL)
+                .failureUrl(LOGIN_URL + "?error=true")
                 .defaultSuccessUrl("/home", true)
                 .usernameParameter("email")
-                .passwordParameter("password")
-                .and().logout().invalidateHttpSession(true).deleteCookies("JSESSIONID")
-                .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
-                .logoutSuccessUrl("/login")
-                .and().rememberMe()
+                .passwordParameter("password"))
+            .logout(logout -> logout
+                .invalidateHttpSession(true)
+                .deleteCookies("JSESSIONID")
+                .logoutUrl("/logout")
+                .logoutSuccessUrl(LOGIN_URL))
+            .rememberMe(rememberMe -> rememberMe
                 .tokenRepository(persistentTokenRepository())
-                .tokenValiditySeconds(60*60);
+                .tokenValiditySeconds(60 * 60));
         return http.build();
     }
 
