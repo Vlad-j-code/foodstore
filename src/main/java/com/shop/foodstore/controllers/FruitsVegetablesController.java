@@ -2,7 +2,6 @@ package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.service.ProductService;
-import com.shop.foodstore.service.ShoppingCartService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
