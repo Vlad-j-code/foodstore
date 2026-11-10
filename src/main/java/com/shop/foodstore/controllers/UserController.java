@@ -26,8 +26,8 @@ public class UserController {
     @GetMapping("/profile")
     public String profile(Model model) {
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails) {
-            String email = ((UserDetails) principal).getUsername();
+        if (principal instanceof UserDetails userDetails) {
+            String email = userDetails.getUsername();
             User user = userService.findUserByEmail(email);
             model.addAttribute("user", user);
         }
@@ -37,8 +37,8 @@ public class UserController {
     @GetMapping(value = "/profile/edit")
     public String editUserGet(Model model) {
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails) {
-            String email = ((UserDetails) principal).getUsername();
+        if (principal instanceof UserDetails userDetails) {
+            String email = userDetails.getUsername();
             User user = userService.findUserByEmail(email);
             model.addAttribute("user", user);
         }
@@ -48,8 +48,8 @@ public class UserController {
     @PostMapping(value = "/profile/edit")
     public String editUserPost(@Valid @ModelAttribute("user") User user) {
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails) {
-            String email = ((UserDetails) principal).getUsername();
+        if (principal instanceof UserDetails userDetails) {
+            String email = userDetails.getUsername();
             userService.updateUser(user, email);
         }
         return "redirect:/profile";

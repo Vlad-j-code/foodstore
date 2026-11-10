@@ -38,8 +38,8 @@ public class GlobalAttributeController {
     @ModelAttribute("globalUserCalories")
     public long globalUserCalories() {
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails) {
-            String email = ((UserDetails) principal).getUsername();
+        if (principal instanceof UserDetails userDetails) {
+            String email = userDetails.getUsername();
             User user = userService.findUserByEmail(email);
             return shoppingCartService.calculateCalories(user);
         }
