@@ -23,6 +23,8 @@ public class ShoppingCartController {
 
     private final UserService userService;
 
+    private static final String REDIRECT_CART = "redirect:/shoppingCart";
+
     @Autowired
     public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService, UserService userService) {
         this.shoppingCartService = shoppingCartService;
@@ -37,8 +39,8 @@ public class ShoppingCartController {
         model.addAttribute("total", shoppingCartService.getTotal().toString());
         model.addAttribute("totalCalories", shoppingCartService.getTotalCalories());
         Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails) {
-            String email = ((UserDetails) principal).getUsername();
+        if (principal instanceof UserDetails userDetails) {
+            String email = userDetails.getUsername();
             User user = userService.findUserByEmail(email);
             model.addAttribute("days", shoppingCartService.calculateHowManyDaysFoodWillLast(user));
         }
@@ -54,19 +56,19 @@ public class ShoppingCartController {
     @GetMapping("/shoppingCart/removeProduct/{productId}")
     public String removeProductFromCart(@PathVariable("productId") Long productId) {
         productService.findById(productId).ifPresent(shoppingCartService::removeProduct);
-        return "redirect:/shoppingCart";
+        return REDIRECT_CART;
     }
 
     @GetMapping("/shoppingCart/removeLine/{productId}")
     public String removeLineFromCart(@PathVariable("productId") Long productId) {
         productService.findById(productId).ifPresent(shoppingCartService::removeProductLine);
-        return "redirect:/shoppingCart";
+        return REDIRECT_CART;
     }
 
     @GetMapping("/shoppingCart/removeAll")
     public String removeProductFromCart() {
         shoppingCartService.removeAll();
-        return "redirect:/shoppingCart";
+        return REDIRECT_CART;
     }
 
 }

@@ -19,7 +19,7 @@ public class WebSecurityConfig {
 
     private static final String LOGIN_URL = "/login";
 
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
     public WebSecurityConfig(DataSource dataSource) {
         this.dataSource = dataSource;
@@ -30,8 +30,8 @@ public class WebSecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
-    private final String USERS_QUERY = "select email, password, active from user where email=?";
-    private final String ROLES_QUERY = "select u.email, u.role from user u where u.email=?";
+    private static final String USERS_QUERY = "select email, password, active from user where email=?";
+    private static final String ROLES_QUERY = "select u.email, u.role from user u where u.email=?";
 
 
     @Autowired

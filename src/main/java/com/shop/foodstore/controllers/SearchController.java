@@ -12,7 +12,7 @@ import java.util.List;
 @Controller
 public class SearchController {
 
-    private ProductService productService;
+    private final ProductService productService;
 
     public SearchController(ProductService productService) {
         this.productService = productService;
