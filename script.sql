@@ -144,3 +144,71 @@ CREATE TABLE `persistent_logins` (
                                      `last_used` timestamp NOT NULL,
                                      PRIMARY KEY (`series`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE orders (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    order_number VARCHAR(36) NOT NULL UNIQUE,
+
+    user_id INT UNSIGNED NOT NULL,
+
+    customer_email VARCHAR(50) NOT NULL,
+
+    status ENUM(
+        'CREATED',
+        'CONFIRMED',
+        'PROCESSING',
+        'COMPLETED',
+        'CANCELLED'
+    ) NOT NULL DEFAULT 'CREATED',
+
+    total_amount DECIMAL(12, 2) NOT NULL,
+
+    total_calories DECIMAL(12, 2) NOT NULL,
+
+    estimated_days DECIMAL(8, 2),
+
+    currency CHAR(1) NOT NULL DEFAULT '$',
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_orders_user
+        FOREIGN KEY (user_id)
+        REFERENCES `user`(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
+
+    INDEX idx_orders_user_created (user_id, created_at)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE order_items (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+
+    order_id BIGINT UNSIGNED NOT NULL,
+    product_id INT UNSIGNED,
+
+    product_name VARCHAR(255) NOT NULL,
+    quantity INT UNSIGNED NOT NULL,
+
+    unit_price DECIMAL(10, 2) NOT NULL,
+    calories_per_unit DECIMAL(10, 2) NOT NULL,
+
+    CONSTRAINT fk_order_items_order
+        FOREIGN KEY (order_id)
+        REFERENCES orders(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_order_items_product
+        FOREIGN KEY (product_id)
+        REFERENCES products(id)
+        ON DELETE SET NULL,
+
+    CHECK (quantity > 0),
+
+    INDEX idx_order_items_order (order_id)
+);
