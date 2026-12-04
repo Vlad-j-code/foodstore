@@ -44,7 +44,7 @@ public class Order {
     private double estimatedDaysToDelivery;
 
     @Column (name="currency",  nullable = false, length = 1)
-    private Character currency;
+    private Character currency = '$';
 
     @Column (name="created_at", nullable = false, updatable = false, insertable = false)
     private Instant createdAt;
@@ -65,5 +65,10 @@ public class Order {
         PROCESSING,
         COMPLETED,
         CANCELLED
+    }
+
+    public void addOrderItem(OrderItem item) {
+        orderItems.add(item);
+        item.setOrder(this);
     }
 }
