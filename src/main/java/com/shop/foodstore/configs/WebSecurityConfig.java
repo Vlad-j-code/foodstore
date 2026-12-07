@@ -50,9 +50,9 @@ public class WebSecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers("/home", LOGIN_URL, "/logout", "/register/**", "/all-products/**",
-                    "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**").permitAll()
-                .requestMatchers("/profile/**", "/shoppingCart/**").hasAuthority("USER")
-                .requestMatchers("/**").hasAuthority("ADMIN"))
+                    "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**", "/candy/**").permitAll()
+                .requestMatchers("/profile/**", "/cart/**", "/checkout/**", "/orders/**").hasAnyAuthority("USER", "ADMIN")
+                .anyRequest().hasAuthority("ADMIN"))
             // Config for Login Form
             .formLogin(form -> form
                 .loginPage(LOGIN_URL)
