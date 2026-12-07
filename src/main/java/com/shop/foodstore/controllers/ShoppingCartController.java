@@ -1,17 +1,22 @@
 package com.shop.foodstore.controllers;
 
+import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.entity.User;
 import com.shop.foodstore.service.ProductService;
 import com.shop.foodstore.service.ShoppingCartService;
 import com.shop.foodstore.service.UserService;
+import com.shop.foodstore.service.impl.OrderServiceImpl;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 
 @Controller
@@ -23,16 +28,19 @@ public class ShoppingCartController {
 
     private final UserService userService;
 
-    private static final String REDIRECT_CART = "redirect:/shoppingCart";
+    private final OrderServiceImpl orderServiceImpl;
+
+    private static final String REDIRECT_CART = "redirect:/cart";
 
     @Autowired
-    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService, UserService userService) {
+    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService, UserService userService, OrderServiceImpl orderServiceImpl) {
         this.shoppingCartService = shoppingCartService;
         this.productService = productService;
         this.userService = userService;
+        this.orderServiceImpl = orderServiceImpl;
     }
 
-    @GetMapping("/shoppingCart")
+    @GetMapping("/cart")
     public String shoppingCart(Model model) {
         model.addAttribute("size", shoppingCartService.getProductsInCart().size());
         model.addAttribute("products", shoppingCartService.getProductsInCart().entrySet());
@@ -47,28 +55,56 @@ public class ShoppingCartController {
         return "cart";
     }
 
-    @GetMapping("/shoppingCart/addProduct/{productId}")
+    @GetMapping("/cart/addProduct/{productId}")
     public String addProductToCart(@PathVariable("productId") Long productId, @RequestHeader(value = HttpHeaders.REFERER, required = false) final String referrer) {
         productService.findById(productId).ifPresent(shoppingCartService::addProduct);
         return "redirect:" + referrer;
     }
 
-    @GetMapping("/shoppingCart/removeProduct/{productId}")
+    @GetMapping("/cart/removeProduct/{productId}")
     public String removeProductFromCart(@PathVariable("productId") Long productId) {
         productService.findById(productId).ifPresent(shoppingCartService::removeProduct);
         return REDIRECT_CART;
     }
 
-    @GetMapping("/shoppingCart/removeLine/{productId}")
+    @GetMapping("/cart/removeLine/{productId}")
     public String removeLineFromCart(@PathVariable("productId") Long productId) {
         productService.findById(productId).ifPresent(shoppingCartService::removeProductLine);
         return REDIRECT_CART;
     }
 
-    @GetMapping("/shoppingCart/removeAll")
+    @GetMapping("/cart/removeAll")
     public String removeProductFromCart() {
         shoppingCartService.removeAll();
         return REDIRECT_CART;
+    }
+
+    @PostMapping("/checkout")
+    public String checkout(Authentication authentication) {
+
+        // Get authenticated user's email
+        String email = authentication.getName();
+
+        // Find user in database
+        User user = userService.findUserByEmail(email);
+        if (user == null) {
+            throw new IllegalStateException("User not found");
+        }
+
+        // Get products from ShoppingCartService
+        Map<Product, Integer> products = shoppingCartService.getProductsInCart();
+
+        if (products == null || products.isEmpty()) {
+            return REDIRECT_CART;
+        }
+
+        // Create order
+        orderServiceImpl.createOrder(user, products);
+
+        // Clear shopping cart
+        shoppingCartService.removeAll();
+
+        return "redirect:/home";
     }
 
 }
