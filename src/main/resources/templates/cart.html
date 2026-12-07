@@ -187,7 +187,7 @@
         <div class="Header">
             <h3 class="Heading">Shopping Cart</h3>
         </div>
-        <a class="Action" th:href="@{'/shoppingCart/removeAll'}" style="color: #E44C4C;">
+        <a class="Action" th:href="@{'/cart/removeAll'}" style="color: #E44C4C;">
             Remove all</a>
         <div class="Cart-Items" th:each="product : ${products}">
             <div class="image-box">
@@ -199,18 +199,18 @@
                 <h3 class="subtitle" th:text="'1 ' + ${product.getKey().quantity}"></h3>
             </div>
             <div class="counter">
-                <a th:href="@{'/shoppingCart/addProduct/{productId}'(productId=${product.getKey().id})}">
+                <a th:href="@{'/cart/addProduct/{productId}'(productId=${product.getKey().id})}">
                     <button type="button" class="btn btn-primary btn-block" th:text="'+'"></button>
                 </a>
                 <div class="count">[[${product.getValue()}]]</div>
-                <a th:href="@{'/shoppingCart/removeProduct/{productId}'(productId=${product.getKey().id})}">
+                <a th:href="@{'/cart/removeProduct/{productId}'(productId=${product.getKey().id})}">
                     <button type="button" class="btn btn-primary btn-block" th:text="'-'"></button>
                 </a>
             </div>
             <div class="prices">
                 <div class="amount">$[[${product.getKey().price}]]</div>
                 <div class="remove"><a
-                        th:href="@{'/shoppingCart/removeLine/{productId}'(productId=${product.getKey().id})}"
+                        th:href="@{'/cart/removeLine/{productId}'(productId=${product.getKey().id})}"
                         style="color: #E44C4C">
                     Remove</a></div>
             </div>
@@ -235,7 +235,11 @@
                     </div>
                     <div class="total-amount">$[[${total}]]</div>
                 </div>
-                <button class="button">Checkout</button>
+                <form th:action="@{/checkout}" method="post">
+                    <button type="submit" class="btn btn-primary">
+                        Checkout
+                    </button>
+                </form>
             </div>
         </div>
     </div>
