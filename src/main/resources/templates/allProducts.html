@@ -58,7 +58,7 @@
                                     <b th:text="'$' + ${product.price} + ' / ' + ${product.quantity}"></b>
                                 </div>
                                 <div class="col" th:align="right">
-                                    <a th:href="@{'/shoppingCart/addProduct/{productId}'(productId=${product.id})}"
+                                    <a th:href="@{'/cart/addProduct/{productId}'(productId=${product.id})}"
                                        sec:authorize="isAuthenticated()" class="btn btn-success btn-block">
                                         +
                                         <i class='bi bi-cart'>
