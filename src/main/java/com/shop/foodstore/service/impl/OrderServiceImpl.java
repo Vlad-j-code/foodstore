@@ -10,12 +10,13 @@ import org.springframework.transaction.annotation.Transactional;
 import com.shop.foodstore.entity.Order;
 import com.shop.foodstore.entity.Order.OrderStatus;
 import com.shop.foodstore.repository.OrderRepository;
+import com.shop.foodstore.service.OrderService;
 import com.shop.foodstore.entity.OrderItem;
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.entity.User;
 
 @Service
-public class OrderServiceImpl {
+public class OrderServiceImpl implements OrderService{
 
     private final ProductServiceImpl productServiceImpl;
     private final OrderRepository orderRepository;    
@@ -26,6 +27,7 @@ public class OrderServiceImpl {
     }
 
     @Transactional
+    @Override
     public Order createOrder(User user, Map<Product, Integer> products) {
 
         if (products == null || products.isEmpty()) {
