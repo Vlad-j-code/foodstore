@@ -1,7 +1,9 @@
 package com.shop.foodstore.controllers;
 
+import com.shop.foodstore.entity.Order;
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.entity.User;
+import com.shop.foodstore.repository.OrderRepository;
 import com.shop.foodstore.service.ProductService;
 import com.shop.foodstore.service.ShoppingCartService;
 import com.shop.foodstore.service.UserService;
@@ -30,14 +32,18 @@ public class ShoppingCartController {
 
     private final OrderServiceImpl orderServiceImpl;
 
+    private final OrderRepository orderRepository;
+
     private static final String REDIRECT_CART = "redirect:/cart";
 
     @Autowired
-    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService, UserService userService, OrderServiceImpl orderServiceImpl) {
+    public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService,
+            UserService userService, OrderServiceImpl orderServiceImpl, OrderRepository orderRepository) {
         this.shoppingCartService = shoppingCartService;
         this.productService = productService;
         this.userService = userService;
         this.orderServiceImpl = orderServiceImpl;
+        this.orderRepository = orderRepository;
     }
 
     @GetMapping("/cart")
@@ -99,12 +105,29 @@ public class ShoppingCartController {
         }
 
         // Create order
-        orderServiceImpl.createOrder(user, products);
+        Order order = orderServiceImpl.createOrder(user, products);
 
         // Clear shopping cart
         shoppingCartService.removeAll();
 
-        return "redirect:/home";
+        return "redirect:/checkout/" + order.getOrderNumber();
+    }
+
+    @GetMapping("/checkout/{orderNumber}")
+    public String checkoutConfirmation(@PathVariable String orderNumber, Authentication authentication, Model model) {
+
+        User user = userService.findUserByEmail(authentication.getName());
+        if (user == null) {
+            throw new IllegalStateException("User not found");
+        }
+
+        Order order = orderRepository
+                .findByOrderNumberAndUser(orderNumber, user)
+                .orElseThrow(() -> new IllegalStateException("Order not found"));
+
+        model.addAttribute("order", order);
+
+        return "checkout";
     }
 
 }
