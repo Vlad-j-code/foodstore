@@ -1,11 +1,20 @@
 package com.shop.foodstore.repository;
 
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import com.shop.foodstore.entity.Order;
+import com.shop.foodstore.entity.User;
 
 @Repository 
 public interface OrderRepository extends JpaRepository<Order, Long> {
+
+    Optional<Order> findFirstByUserOrderByCreatedAtDesc(User user);
+    
+    @EntityGraph(attributePaths = "orderItems")
+    Optional<Order> findByOrderNumberAndUser(String orderNumber, User user);
 
 }
