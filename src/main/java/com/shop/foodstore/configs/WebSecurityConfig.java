@@ -49,7 +49,7 @@ public class WebSecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(authorize -> authorize
-                .requestMatchers("/home", LOGIN_URL, "/logout", "/register/**", "/all-products/**",
+                .requestMatchers("/css/**","/home", LOGIN_URL, "/logout", "/register/**", "/all-products/**",
                     "/fruits-vegetables/**", "/meat-seafood/**", "/breakfast-cereal/**", "/dairy-eggs/**", "/candy/**").permitAll()
                 .requestMatchers("/profile/**", "/cart/**", "/checkout/**", "/orders/**").hasAnyAuthority("USER", "ADMIN")
                 .anyRequest().hasAuthority("ADMIN"))
