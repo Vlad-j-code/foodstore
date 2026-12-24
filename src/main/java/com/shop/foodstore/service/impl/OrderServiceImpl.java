@@ -1,6 +1,9 @@
 package com.shop.foodstore.service.impl;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -84,5 +87,45 @@ public class OrderServiceImpl implements OrderService{
         order.setTotalCalories(totalCalories);
 
         return orderRepository.save(order);
+    }
+
+    @Override
+    @Transactional
+    public void updateOrderStatuses() {
+
+        Instant now = Instant.now();
+
+        List<Order> activeOrders = orderRepository.findByOrderStatusIn(
+                List.of(
+                        OrderStatus.CONFIRMED,
+                        OrderStatus.PROCESSING));
+
+        for (Order order : activeOrders) {
+
+            Instant createdAt = order.getCreatedAt();
+
+            Instant processingDate = createdAt.plus(1, ChronoUnit.DAYS);
+            Instant completedDate = createdAt.plus(3, ChronoUnit.DAYS);
+
+            // After 3 days -> COMPLETED
+            if (!now.isBefore(completedDate)) {
+
+                order.setOrderStatus(OrderStatus.COMPLETED);
+
+                System.out.println(
+                        "Order completed: " + order.getOrderNumber());
+
+            }
+
+            // After 1 day -> PROCESSING
+            else if (!now.isBefore(processingDate)
+                    && order.getOrderStatus() == OrderStatus.CONFIRMED) {
+
+                order.setOrderStatus(OrderStatus.PROCESSING);
+
+                System.out.println(
+                        "Order is processing: " + order.getOrderNumber());
+            }
+        }
     }
 }
