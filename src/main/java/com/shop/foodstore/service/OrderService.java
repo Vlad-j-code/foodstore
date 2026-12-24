@@ -9,5 +9,7 @@ import com.shop.foodstore.entity.User;
 public interface OrderService {
     
     public Order createOrder(User user, Map<Product, Integer> products);
+
+    void updateOrderStatuses();
     
 }
