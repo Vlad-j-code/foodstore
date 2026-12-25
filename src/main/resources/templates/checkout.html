@@ -567,9 +567,21 @@
             </div> -->
             <div class="total-line">
                 <span>Estimated delivery</span>
-                <span class="amount">
-                    <span th:text="${order.estimatedDaysToDelivery}"></span>
-                    <span>days</span>
+
+                <span class="amount"
+                    th:if="${order.orderStatus.name() != 'COMPLETED'
+                            and order.orderStatus.name() != 'CANCELLED'}"
+                    th:text="${remainingDays == 0
+                                ? 'Expected today'
+                                : remainingDays + ' days remaining'}">
+                </span>
+
+                <span class="amount" th:if="${order.orderStatus.name() == 'COMPLETED'}">
+                    Delivered
+                </span>
+
+                <span class="amount" th:if="${order.orderStatus.name() == 'CANCELLED'}">
+                    Cancelled
                 </span>
             </div>
             <div class="grand-total">
