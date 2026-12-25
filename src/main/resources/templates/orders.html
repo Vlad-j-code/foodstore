@@ -392,6 +392,23 @@
             background: var(--purple-dark);
         }
 
+        .cancel-button {
+            min-height: 43px;
+            padding: 11px 20px;
+            border: 1px solid #e8bcbc;
+            border-radius: 8px;
+            background: #fff;
+            color: #c83b3b;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s ease;
+        }
+
+        .cancel-button:hover {
+            background: #fff0f0;
+        }
+
         /* Tablet */
 
         @media (max-width: 820px) {
@@ -610,15 +627,18 @@
 
                             </div>
 
-                            <div class="summary-item">
+                            <div class="summary-item"
+                                th:if="${order.orderStatus.name() != 'COMPLETED'
+                                        and order.orderStatus.name() != 'CANCELLED'}">
 
                                 <span class="summary-label">
                                     Estimated delivery
                                 </span>
 
                                 <span class="summary-value"
-                                      th:text="${order.estimatedDaysToDelivery} + ' days'">
-                                    3 days
+                                        th:text="${remainingDeliveryDays.get(order.orderNumber) == 0
+                                                ? 'Expected today'
+                                                : remainingDeliveryDays.get(order.orderNumber) + ' days remaining'}">
                                 </span>
 
                             </div>
@@ -654,6 +674,16 @@
                                 100.00 $
                             </div>
                         </div>
+
+                        <form th:if="${order.orderStatus.name() == 'CREATED'
+                                      or order.orderStatus.name() == 'CONFIRMED'}" th:action="@{/orders/{orderNumber}/cancel(
+                                  orderNumber=${order.orderNumber})}" method="post">
+                        
+                            <button type="submit" class="cancel-button">
+                                Cancel order
+                            </button>
+                        
+                        </form>
 
                         <a class="details-button"
                            th:href="@{/checkout/{orderNumber}(orderNumber=${order.orderNumber})}">
