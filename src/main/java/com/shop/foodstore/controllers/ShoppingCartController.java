@@ -4,10 +4,10 @@ import com.shop.foodstore.entity.Order;
 import com.shop.foodstore.entity.Product;
 import com.shop.foodstore.entity.User;
 import com.shop.foodstore.repository.OrderRepository;
+import com.shop.foodstore.service.OrderService;
 import com.shop.foodstore.service.ProductService;
 import com.shop.foodstore.service.ShoppingCartService;
 import com.shop.foodstore.service.UserService;
-import com.shop.foodstore.service.impl.OrderServiceImpl;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -30,7 +30,7 @@ public class ShoppingCartController {
 
     private final UserService userService;
 
-    private final OrderServiceImpl orderServiceImpl;
+    private final OrderService orderService;
 
     private final OrderRepository orderRepository;
 
@@ -38,11 +38,11 @@ public class ShoppingCartController {
 
     @Autowired
     public ShoppingCartController(ShoppingCartService shoppingCartService, ProductService productService,
-            UserService userService, OrderServiceImpl orderServiceImpl, OrderRepository orderRepository) {
+            UserService userService, OrderService orderService, OrderRepository orderRepository) {
         this.shoppingCartService = shoppingCartService;
         this.productService = productService;
         this.userService = userService;
-        this.orderServiceImpl = orderServiceImpl;
+        this.orderService = orderService;
         this.orderRepository = orderRepository;
     }
 
@@ -105,7 +105,7 @@ public class ShoppingCartController {
         }
 
         // Create order
-        Order order = orderServiceImpl.createOrder(user, products);
+        Order order = orderService.createOrder(user, products);
 
         // Clear shopping cart
         shoppingCartService.removeAll();
@@ -125,7 +125,10 @@ public class ShoppingCartController {
                 .findByOrderNumberAndUser(orderNumber, user)
                 .orElseThrow(() -> new IllegalStateException("Order not found"));
 
+        long remainingDays = orderService.calculateRemainingDeliveryDays(order);
+
         model.addAttribute("order", order);
+        model.addAttribute("remainingDays", remainingDays);
 
         return "checkout";
     }
