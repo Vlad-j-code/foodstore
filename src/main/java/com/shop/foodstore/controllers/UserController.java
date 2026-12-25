@@ -1,8 +1,10 @@
 package com.shop.foodstore.controllers;
 
 import com.shop.foodstore.entity.Order;
+import com.shop.foodstore.entity.Order.OrderStatus;
 import com.shop.foodstore.entity.User;
 import com.shop.foodstore.repository.OrderRepository;
+import com.shop.foodstore.service.OrderService;
 import com.shop.foodstore.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -14,7 +16,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import javax.validation.Valid;
 
@@ -23,11 +27,13 @@ public class UserController {
 
     private final UserService userService;
     private final OrderRepository orderRepository;
+    private final OrderService orderService;
 
     @Autowired
-    public UserController(UserService userService, OrderRepository orderRepository) {
+    public UserController(UserService userService, OrderRepository orderRepository, OrderService orderService) {
         this.userService = userService;
         this.orderRepository = orderRepository;
+        this.orderService = orderService;
     }
 
     @GetMapping("/profile")
@@ -72,7 +78,20 @@ public class UserController {
 
         List<Order> orders = orderRepository.findDistinctByUserOrderByCreatedAtDesc(user);
 
+        Map<String, Long> remainingDeliveryDays = new HashMap<>();
+
+        for (Order order : orders) {
+            if (order.getOrderStatus() != OrderStatus.COMPLETED
+                    && order.getOrderStatus() != OrderStatus.CANCELLED) {
+
+                remainingDeliveryDays.put(
+                        order.getOrderNumber(),
+                        orderService.calculateRemainingDeliveryDays(order));
+            }
+        }
+
         model.addAttribute("orders", orders);
+        model.addAttribute("remainingDeliveryDays", remainingDeliveryDays);
 
         return "orders";
     }
