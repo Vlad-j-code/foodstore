@@ -1,6 +1,7 @@
 package com.shop.foodstore.service.impl;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -127,5 +128,44 @@ public class OrderServiceImpl implements OrderService{
                         "Order is processing: " + order.getOrderNumber());
             }
         }
+    }
+
+    @Override
+    @Transactional
+    public void cancelOrder(String orderNumber, User user) {
+
+        Order order = orderRepository
+                .findByOrderNumberAndUser(orderNumber, user)
+                .orElseThrow(() -> new IllegalStateException("Order not found"));
+
+        if (order.getOrderStatus() != OrderStatus.CREATED &&
+                order.getOrderStatus() != OrderStatus.CONFIRMED) {
+
+            throw new IllegalStateException(
+                    "This order cannot be cancelled");
+        }
+
+        order.setOrderStatus(OrderStatus.CANCELLED);
+    }
+
+    @Override
+    public long calculateRemainingDeliveryDays(Order order) {
+
+        Instant expectedDeliveryDate = order.getCreatedAt()
+                .plusMillis(
+                        Math.round(
+                                order.getEstimatedDaysToDelivery()
+                                        * 86_400_000L));
+
+        long secondsRemaining = Duration.between(
+                Instant.now(),
+                expectedDeliveryDate).getSeconds();
+
+        if (secondsRemaining <= 0) {
+            return 0;
+        }
+
+        // Round up to the nearest full day
+        return (long) Math.ceil(secondsRemaining / 86400.0);
     }
 }

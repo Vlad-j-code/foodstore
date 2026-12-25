@@ -11,5 +11,9 @@ public interface OrderService {
     public Order createOrder(User user, Map<Product, Integer> products);
 
     void updateOrderStatuses();
+
+    void cancelOrder(String orderNumber, User user);
+
+    public long calculateRemainingDeliveryDays(Order order);
     
 }
